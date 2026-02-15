@@ -1,0 +1,20 @@
+[
+  {
+    "type": "promise",
+    "text": "SPEAKER_0 promises to finish API documentation by Friday.",
+    "speaker": "SPEAKER_0",
+    "confidence": 1.0,
+    "id": "37f906ea",
+    "timestamp": "2026-02-15T11:54:27.084155",
+    "session_id": ""
+  },
+  {
+    "type": "promise",
+    "text": "SPEAKER_0 will go tomorrow morning",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.9,
+    "id": "5cfa8b92",
+    "timestamp": "2026-02-15T11:55:14.520791",
+    "session_id": ""
+  }
+]

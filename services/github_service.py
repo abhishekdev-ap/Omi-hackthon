@@ -1,0 +1,156 @@
+"""
+ConvoCommit — GitHub Service
+Creates GitHub Issues for decisions and action items from conversations.
+"""
+
+import logging
+from datetime import datetime
+import httpx
+
+logger = logging.getLogger("convocommit")
+
+GITHUB_API_URL = "https://api.github.com"
+
+
+async def create_decision_issue(
+    entry: dict,
+    token: str = "",
+    repo: str = "",
+) -> str | None:
+    """
+    Create a GitHub Issue for a conversation's decisions & action items.
+
+    Args:
+        entry: StandupEntry as dict
+        token: GitHub Personal Access Token
+        repo: Repository in 'owner/repo' format
+
+    Returns:
+        URL of created issue, or None if skipped/failed
+    """
+    if not token or not repo:
+        logger.info("GitHub not configured — skipping")
+        return None
+
+    try:
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+
+        # Build issue title
+        date_str = datetime.now().strftime("%Y-%m-%d")
+        title = f"📋 {entry.get('title', 'Conversation')} — {date_str}"
+
+        # Build issue body
+        body = _build_issue_body(entry)
+
+        # Build labels
+        labels = ["convocommit"]
+        if entry.get("decisions"):
+            labels.append("decision-log")
+        if entry.get("blockers"):
+            labels.append("blocker")
+
+        issue_data = {
+            "title": title,
+            "body": body,
+            "labels": labels,
+        }
+
+        url = f"{GITHUB_API_URL}/repos/{repo}/issues"
+
+        async with httpx.AsyncClient(timeout=30) as client:
+            response = await client.post(url, json=issue_data, headers=headers)
+            response.raise_for_status()
+            result = response.json()
+            issue_url = result.get("html_url", "")
+            logger.info(f"GitHub issue created: {issue_url}")
+            return issue_url
+
+    except Exception as e:
+        logger.error(f"GitHub integration failed: {e}")
+        return None
+
+
+def _build_issue_body(entry: dict) -> str:
+    """Build a markdown-formatted GitHub issue body."""
+    lines = []
+
+    # Header
+    lines.append(f"## {entry.get('emoji', '📋')} ConvoCommit — Conversation Log")
+    lines.append("")
+
+    # Summary
+    if entry.get("summary"):
+        lines.append(f"> {entry['summary']}")
+        lines.append("")
+
+    # Timestamp
+    lines.append(f"**Date:** {entry.get('timestamp', datetime.now().isoformat())}")
+    lines.append(f"**Category:** {entry.get('category', 'general')}")
+    if entry.get("participants"):
+        lines.append(f"**Participants:** {', '.join(entry['participants'])}")
+    lines.append("")
+    lines.append("---")
+    lines.append("")
+
+    # Decisions
+    if entry.get("decisions"):
+        lines.append("### ⚖️ Key Decisions")
+        lines.append("")
+        for i, item in enumerate(entry["decisions"], 1):
+            decision = item.get("decision", "") if isinstance(item, dict) else str(item)
+            rationale = item.get("rationale", "") if isinstance(item, dict) else ""
+            owner = item.get("owner", "") if isinstance(item, dict) else ""
+            lines.append(f"**{i}. {decision}**")
+            if rationale:
+                lines.append(f"   - *Rationale:* {rationale}")
+            if owner:
+                lines.append(f"   - *Owner:* @{owner}")
+            lines.append("")
+
+    # Action Items
+    if entry.get("action_items"):
+        lines.append("### 📋 Action Items")
+        lines.append("")
+        for item in entry["action_items"]:
+            desc = item.get("description", "") if isinstance(item, dict) else str(item)
+            owner = item.get("owner", "") if isinstance(item, dict) else ""
+            owner_str = f" → @{owner}" if owner else ""
+            lines.append(f"- [ ] {desc}{owner_str}")
+        lines.append("")
+
+    # Blockers
+    if entry.get("blockers"):
+        lines.append("### 🚧 Blockers")
+        lines.append("")
+        for item in entry["blockers"]:
+            desc = item.get("description", "") if isinstance(item, dict) else str(item)
+            lines.append(f"- 🔴 {desc}")
+        lines.append("")
+
+    # What was done
+    if entry.get("yesterday"):
+        lines.append("### ✅ Completed")
+        lines.append("")
+        for item in entry["yesterday"]:
+            desc = item.get("description", "") if isinstance(item, dict) else str(item)
+            lines.append(f"- [x] {desc}")
+        lines.append("")
+
+    # What's planned
+    if entry.get("today"):
+        lines.append("### 🎯 Planned")
+        lines.append("")
+        for item in entry["today"]:
+            desc = item.get("description", "") if isinstance(item, dict) else str(item)
+            lines.append(f"- [ ] {desc}")
+        lines.append("")
+
+    # Footer
+    lines.append("---")
+    lines.append("*Generated by [ConvoCommit](https://github.com) — Omi AI Hackathon*")
+
+    return "\n".join(lines)

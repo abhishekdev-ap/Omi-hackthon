@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommitCatcher — Real-Time Promise & Decision Detector</title>
+    <meta name="description"
+        content="Catch promises, decisions, and tasks from conversations in real-time with Omi AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-mesh"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text">CommitCatcher</h1>
+                    <p class="logo-sub">Real-Time Promise & Decision Detector</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-time" id="live-clock"></div>
+                <div class="header-badge" id="connection-badge">
+                    <span class="pulse-dot"></span>
+                    <span id="connection-text">Connecting...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stat-card stat-promises" onclick="filterByType('promise')" title="Click to filter promises">
+            <div class="stat-glow promise-glow"></div>
+            <div class="stat-icon-wrap promise-icon">
+                <span class="stat-emoji">🔔</span>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-promises">0</span>
+                <span class="stat-label">Promises</span>
+            </div>
+            <div class="stat-ring">
+                <svg viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+                    <circle class="ring-fill promise-ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="2"
+                        stroke-dasharray="0,100" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="stat-card stat-decisions" onclick="filterByType('decision')" title="Click to filter decisions">
+            <div class="stat-glow decision-glow"></div>
+            <div class="stat-icon-wrap decision-icon">
+                <span class="stat-emoji">⚖️</span>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-decisions">0</span>
+                <span class="stat-label">Decisions</span>
+            </div>
+            <div class="stat-ring">
+                <svg viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+                    <circle class="ring-fill decision-ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="2"
+                        stroke-dasharray="0,100" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="stat-card stat-tasks" onclick="filterByType('task')" title="Click to filter tasks">
+            <div class="stat-glow task-glow"></div>
+            <div class="stat-icon-wrap task-icon">
+                <span class="stat-emoji">📋</span>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-tasks">0</span>
+                <span class="stat-label">Tasks</span>
+            </div>
+            <div class="stat-ring">
+                <svg viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+                    <circle class="ring-fill task-ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="2"
+                        stroke-dasharray="0,100" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="stat-card stat-blockers" onclick="filterByType('blocker')" title="Click to filter blockers">
+            <div class="stat-glow blocker-glow"></div>
+            <div class="stat-icon-wrap blocker-icon">
+                <span class="stat-emoji">🚧</span>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value" id="stat-blockers">0</span>
+                <span class="stat-label">Blockers</span>
+            </div>
+            <div class="stat-ring">
+                <svg viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+                    <circle class="ring-fill blocker-ring" cx="18" cy="18" r="15.5" fill="none" stroke-width="2"
+                        stroke-dasharray="0,100" stroke-linecap="round" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content: Two Columns -->
+    <main class="main two-col">
+        <!-- Left: Live Feed -->
+        <section class="live-panel glass-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <span class="live-indicator"></span>
+                    Live Detections
+                    <span class="detection-count" id="detection-count"></span>
+                </h2>
+                <div class="panel-actions">
+                    <button class="action-btn" onclick="clearDetections()" title="Clear all detections">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14" />
+                        </svg>
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Audio waveform visualization -->
+            <div class="waveform-bar" id="waveform-bar">
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+            </div>
+
+            <!-- Empty state for live feed -->
+            <div class="live-empty" id="live-empty">
+                <div class="live-empty-icon">
+                    <div class="mic-rings">
+                        <div class="mic-ring"></div>
+                        <div class="mic-ring"></div>
+                        <div class="mic-ring"></div>
+                    </div>
+                    🎙️
+                </div>
+                <p class="empty-title">Listening for conversations...</p>
+                <p class="live-empty-sub">Speak into the Omi app. Promises, decisions & tasks will appear here in
+                    real-time.</p>
+            </div>
+
+            <!-- Live feed items -->
+            <div class="live-feed" id="live-feed"></div>
+        </section>
+
+        <!-- Right: Conversation History -->
+        <section class="history-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">📦 Conversation History</h2>
+            </div>
+            <div class="timeline" id="timeline"></div>
+            <div class="history-empty" id="history-empty">
+                <div class="history-empty-icon">📬</div>
+                <p>Completed conversations will appear here after they end.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>Built for <strong>Omi AI Hackathon</strong> — Bengaluru 2026</p>
+            <div class="footer-tech">
+                <span class="tech-badge">Gemini AI</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">Omi</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

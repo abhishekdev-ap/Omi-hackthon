@@ -1,0 +1,110 @@
+[
+  {
+    "type": "promise",
+    "text": "Tomorrow morning, I'm going to running.",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "2625784a",
+    "timestamp": "2026-02-15T15:38:02.950298",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "Tomorrow morning, I'm going to running.",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "a55a00d3",
+    "timestamp": "2026-02-15T15:38:03.858849",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "I'll speak through the",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "18d41d1a",
+    "timestamp": "2026-02-15T15:40:42.703235",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "I'll speak through the",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "026c38f5",
+    "timestamp": "2026-02-15T15:40:44.038588",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "today I will today's",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "00586801",
+    "timestamp": "2026-02-15T15:41:40.629089",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "today I will today's",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "1fbe6012",
+    "timestamp": "2026-02-15T15:41:41.744523",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "I will submit the assignment",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "20f39d89",
+    "timestamp": "2026-02-15T15:41:42.941334",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "I will submit the assignment",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "0483fa7e",
+    "timestamp": "2026-02-15T15:41:43.884434",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "for if I'm making any project like I will take decision to",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "516a7190",
+    "timestamp": "2026-02-15T15:41:55.847240",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "for if I'm making any project like I will take decision to",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "b0b285d4",
+    "timestamp": "2026-02-15T15:41:56.984833",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "dashboard and it will send the",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "87f7273a",
+    "timestamp": "2026-02-15T15:42:37.654487",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "dashboard and it will send the",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "3a337da4",
+    "timestamp": "2026-02-15T15:42:38.518278",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  }
+]

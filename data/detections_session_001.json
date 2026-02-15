@@ -1,0 +1,38 @@
+[
+  {
+    "type": "promise",
+    "text": "I will send the design documents by Monday",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "dc33c22a",
+    "timestamp": "2026-02-14T12:16:33.584355",
+    "session_id": "session_001"
+  },
+  {
+    "type": "decision",
+    "text": "We decided to use React for the frontend",
+    "speaker": "SPEAKER_01",
+    "confidence": 0.7,
+    "id": "51be90a9",
+    "timestamp": "2026-02-14T12:16:33.584379",
+    "session_id": "session_001"
+  },
+  {
+    "type": "task",
+    "text": "John will handle the database migration",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "8c346096",
+    "timestamp": "2026-02-14T12:16:33.584385",
+    "session_id": "session_001"
+  },
+  {
+    "type": "blocker",
+    "text": "I am stuck on the payment integration",
+    "speaker": "SPEAKER_01",
+    "confidence": 0.7,
+    "id": "7c448735",
+    "timestamp": "2026-02-14T12:16:33.584389",
+    "session_id": "session_001"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "type": "promise",
+    "text": "Today I'm going to eating panipuri with my friends.",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "a9fd18ed",
+    "timestamp": "2026-02-15T15:03:01.772124",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "Today I'm going to eating panipuri with my friends.",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "fc3b25d8",
+    "timestamp": "2026-02-15T15:03:02.962990",
+    "session_id": "AqqLD7NxqWTtTpc5t4rNu1EQVAu2"
+  },
+  {
+    "type": "promise",
+    "text": "I promise to finish the report by Friday",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "ba6b747c",
+    "timestamp": "2026-02-15T15:04:43.990514",
+    "session_id": "fix_test"
+  }
+]

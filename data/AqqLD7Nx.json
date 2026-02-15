@@ -1,0 +1,28 @@
+{
+  "id": "AqqLD7Nx",
+  "timestamp": "2026-02-15T15:23:13.520049",
+  "title": "Omi Session \u2014 2 detections",
+  "emoji": "\ud83c\udf99\ufe0f",
+  "category": "omi-session",
+  "summary": "Detected 2 promises in this conversation",
+  "yesterday": [],
+  "today": [],
+  "blockers": [],
+  "decisions": [],
+  "action_items": [
+    {
+      "description": "I promise tomorrow I will",
+      "owner": "SPEAKER_0"
+    },
+    {
+      "description": "I promise tomorrow I will",
+      "owner": "SPEAKER_0"
+    }
+  ],
+  "participants": [
+    "SPEAKER_0"
+  ],
+  "notion_url": null,
+  "github_url": null,
+  "raw_transcript": "SPEAKER_0: I need to study for my exam.\nSPEAKER_0: I need to study for my exam.\nSPEAKER_0: I need to study for my exam.\nSPEAKER_0: I need to study for my exam.\nSPEAKER_0: I promise tomorrow I will\nSPEAKER_0: I promise tomorrow I will\nSPEAKER_0: complete the assignment.\nSPEAKER_0: complete the assignment."
+}

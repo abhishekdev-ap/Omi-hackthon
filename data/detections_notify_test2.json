@@ -1,0 +1,11 @@
+[
+  {
+    "type": "promise",
+    "text": "Deploy the app by tonight",
+    "speaker": "SPEAKER_0",
+    "confidence": 1.0,
+    "id": "7a2a60be",
+    "timestamp": "2026-02-15T14:17:22.480383",
+    "session_id": "notify_test2"
+  }
+]

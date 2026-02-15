@@ -1,0 +1,11 @@
+[
+  {
+    "type": "promise",
+    "text": "I promise to finish the report by Friday",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "ad9747f7",
+    "timestamp": "2026-02-15T15:05:38.566582",
+    "session_id": "confidence_test"
+  }
+]

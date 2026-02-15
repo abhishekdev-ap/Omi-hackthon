@@ -1,0 +1,29 @@
+[
+  {
+    "type": "promise",
+    "text": "I promise I will deploy the app before 3pm",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "05d4abc9",
+    "timestamp": "2026-02-14T13:35:44.673843",
+    "session_id": "hackathon_demo"
+  },
+  {
+    "type": "decision",
+    "text": "We decided to go with the real-time approach",
+    "speaker": "SPEAKER_01",
+    "confidence": 0.7,
+    "id": "ee4660c0",
+    "timestamp": "2026-02-14T13:35:44.674485",
+    "session_id": "hackathon_demo"
+  },
+  {
+    "type": "task",
+    "text": "Abhishek needs to handle the presentation",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "c2311cc7",
+    "timestamp": "2026-02-14T13:35:44.674501",
+    "session_id": "hackathon_demo"
+  }
+]

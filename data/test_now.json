@@ -1,0 +1,24 @@
+{
+  "id": "test_now",
+  "timestamp": "2026-02-15T15:12:17.059696",
+  "title": "Omi Session \u2014 1 detections",
+  "emoji": "\ud83c\udf99\ufe0f",
+  "category": "omi-session",
+  "summary": "Detected 1 promise in this conversation",
+  "yesterday": [],
+  "today": [],
+  "blockers": [],
+  "decisions": [],
+  "action_items": [
+    {
+      "description": "I promise to go to the gym tomorrow morning",
+      "owner": "SPEAKER_0"
+    }
+  ],
+  "participants": [
+    "SPEAKER_0"
+  ],
+  "notion_url": null,
+  "github_url": null,
+  "raw_transcript": "SPEAKER_0: I promise to go to the gym tomorrow morning"
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "type": "promise",
+    "text": "Deliver the project by Monday",
+    "speaker": "SPEAKER_0",
+    "confidence": 1.0,
+    "id": "ab0c1552",
+    "timestamp": "2026-02-15T12:38:22.395029",
+    "session_id": "test123"
+  }
+]

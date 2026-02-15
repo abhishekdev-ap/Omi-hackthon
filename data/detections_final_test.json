@@ -1,0 +1,20 @@
+[
+  {
+    "type": "promise",
+    "text": "I promise to go to the gym tomorrow morning",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "4a0c3efa",
+    "timestamp": "2026-02-15T15:12:17.060645",
+    "session_id": "test_now"
+  },
+  {
+    "type": "promise",
+    "text": "I promise to submit the project today",
+    "speaker": "SPEAKER_0",
+    "confidence": 0.7,
+    "id": "437ec023",
+    "timestamp": "2026-02-15T15:16:46.449514",
+    "session_id": "final_test"
+  }
+]

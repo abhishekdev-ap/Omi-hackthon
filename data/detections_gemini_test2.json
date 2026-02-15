@@ -1,0 +1,20 @@
+[
+  {
+    "type": "promise",
+    "text": "I will finish the API documentation by end of day",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "667f46ee",
+    "timestamp": "2026-02-14T14:08:46.076270",
+    "session_id": "gemini_test2"
+  },
+  {
+    "type": "task",
+    "text": "Sarah can you take ownership of the frontend redesign",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "a4beeb66",
+    "timestamp": "2026-02-14T14:08:46.076312",
+    "session_id": "gemini_test2"
+  }
+]

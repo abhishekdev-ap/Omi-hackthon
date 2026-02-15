@@ -1,0 +1,20 @@
+[
+  {
+    "type": "promise",
+    "text": "I will finish the presentation slides tonight",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.7,
+    "id": "a0481ab2",
+    "timestamp": "2026-02-14T13:58:29.166721",
+    "session_id": "gemini_test"
+  },
+  {
+    "type": "decision",
+    "text": "We decided to launch on Tuesday",
+    "speaker": "SPEAKER_01",
+    "confidence": 0.7,
+    "id": "f886ee93",
+    "timestamp": "2026-02-14T13:58:29.166741",
+    "session_id": "gemini_test"
+  }
+]

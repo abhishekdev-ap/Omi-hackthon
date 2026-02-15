@@ -1,0 +1,11 @@
+[
+  {
+    "type": "promise",
+    "text": "SPEAKER_00 will complete the testing by Friday",
+    "speaker": "SPEAKER_00",
+    "confidence": 0.95,
+    "id": "35431617",
+    "timestamp": "2026-02-15T11:42:15.859571",
+    "session_id": "omi_phone"
+  }
+]

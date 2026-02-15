@@ -1,0 +1,38 @@
+[
+  {
+    "type": "promise",
+    "text": "SPEAKER_00 will finish the API documentation by end of day.",
+    "speaker": "SPEAKER_00",
+    "confidence": 1.0,
+    "id": "e4ac5c7a",
+    "timestamp": "2026-02-14T14:29:06.471687",
+    "session_id": "ai_final"
+  },
+  {
+    "type": "decision",
+    "text": "Decision to migrate to PostgreSQL.",
+    "speaker": "SPEAKER_01",
+    "confidence": 1.0,
+    "id": "1fe0d6b6",
+    "timestamp": "2026-02-14T14:29:06.471719",
+    "session_id": "ai_final"
+  },
+  {
+    "type": "task",
+    "text": "Sarah to take ownership of the frontend redesign.",
+    "speaker": "SPEAKER_00",
+    "confidence": 1.0,
+    "id": "a7d243e2",
+    "timestamp": "2026-02-14T14:29:06.471732",
+    "session_id": "ai_final"
+  },
+  {
+    "type": "blocker",
+    "text": "CI pipeline failing for two days.",
+    "speaker": "SPEAKER_01",
+    "confidence": 1.0,
+    "id": "3844bee0",
+    "timestamp": "2026-02-14T14:29:06.471742",
+    "session_id": "ai_final"
+  }
+]
